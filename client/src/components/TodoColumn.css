@@ -1,0 +1,47 @@
+/* Column Styles */
+.column {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column h3 {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 2px solid #e5e7eb;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.todo-column h3 {
+  color: #808080;
+  border-bottom-color: #808080;
+}
+
+.ongoing-column h3 {
+  color: #eb8909;
+  border-bottom-color: #eb8909;
+}
+
+.done-column h3 {
+  color: #058527;
+  border-bottom-color: #058527;
+}
+
+.todo-list {
+  padding: 1rem;
+  max-height: 700px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .column {
+    min-height: 200px;
+  }
+}

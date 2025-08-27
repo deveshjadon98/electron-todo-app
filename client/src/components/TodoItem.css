@@ -1,0 +1,96 @@
+/* Todo Items */
+.todo-item {
+  background: #f9fafb;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 4px solid transparent;
+}
+
+.todo-state {
+  border-left-color: #808080;
+}
+
+.ongoing-state {
+  border-left-color: #eb8909;
+}
+
+.done-state {
+  border-left-color: #058527;
+}
+
+.todo-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.todo-meta {
+  font-size: 0.75rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.created-by,
+.last-updated {
+  margin-bottom: 0.25rem;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.todo-actions button {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.move-btn {
+  background: #246fe0;
+  color: white;
+}
+
+.move-btn:hover:not(:disabled) {
+  background: #1a5cb8;
+}
+
+.delete-btn {
+  background: #e44332;
+  color: white;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #c44236;
+}
+
+.todo-actions button:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .todo-item {
+    padding: 0.75rem;
+  }
+  
+  .todo-title {
+    font-size: 0.9rem;
+  }
+  
+  .todo-actions {
+    justify-content: center;
+  }
+  
+  .todo-actions button {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+  }
+}

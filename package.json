@@ -1,0 +1,23 @@
+{
+  "name": "electron-todo-app",
+  "version": "1.0.0",
+  "description": "Collaborative TODO application with server and client",
+  "scripts": {
+    "install-all": "yarn install && cd server && yarn install && cd ../client && yarn install",
+    "build-server": "cd server && yarn build",
+    "build-client": "cd client && yarn build-react",
+    "build": "yarn build-server && yarn build-client",
+    "start-server": "cd server && yarn start",
+    "start-client": "cd client && yarn start",
+    "dev-server": "cd server && yarn dev",
+    "dev-client": "cd client && yarn dev",
+    "test-all": "cd server && yarn test && cd ../client && yarn test",
+    "setup": "yarn install-all && yarn build",
+    "dev": "concurrently \"yarn dev-server\" \"yarn dev-client\"",
+    "start": "concurrently \"yarn start-server\" \"yarn start-client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}
