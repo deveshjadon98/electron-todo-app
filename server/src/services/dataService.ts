@@ -34,8 +34,8 @@ export class DataService {
 
   generateRoomKey(): string {
     // Use crypto-secure random generation
-    const bytes = randomBytes(4);
-    return bytes.toString('hex').toUpperCase().substring(0, 8);
+    const bytes = randomBytes(3);
+    return bytes.toString('hex').toUpperCase();
   }
 
   private async cleanupStaleRooms(): Promise<void> {

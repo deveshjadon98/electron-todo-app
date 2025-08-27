@@ -42,8 +42,8 @@ describe('TodoItem', () => {
     render(<TodoItem {...mockProps} />);
 
     expect(screen.getByText('Test Todo')).toBeInTheDocument();
-    expect(screen.getByText(/Created by: User-user-123/)).toBeInTheDocument();
-    expect(screen.getByText(/Last updated:/)).toBeInTheDocument();
+    expect(screen.getByText('You (Test User)')).toBeInTheDocument();
+    expect(screen.getByText('1/1/2023, 1:00:00 AM')).toBeInTheDocument();
   });
 
   it('shows valid transition buttons', () => {

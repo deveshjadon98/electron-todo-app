@@ -43,13 +43,14 @@ describe('App', () => {
     render(<App />);
     
     const nameInput = screen.getByPlaceholderText('Enter your name');
-    const createButton = screen.getByText('Create New TODO List');
+    const submitButton = screen.getByText('Submit');
 
     await userEvent.type(nameInput, 'John Doe');
-    await userEvent.click(createButton);
+    await userEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(screen.getByText('Welcome, John Doe')).toBeInTheDocument();
+      expect(screen.getByText('John Doe')).toBeInTheDocument();
+      expect(screen.getByText('Create New TODO List')).toBeInTheDocument();
     });
 
     expect(mockApiService.createUser).toHaveBeenCalledWith('John Doe');
@@ -65,16 +66,28 @@ describe('App', () => {
 
     render(<App />);
     
+    // First submit name
     const nameInput = screen.getByPlaceholderText('Enter your name');
-    const createButton = screen.getByText('Create New TODO List');
+    const submitButton = screen.getByText('Submit');
 
     await userEvent.type(nameInput, 'John Doe');
+    await userEvent.click(submitButton);
+
+    // Wait for welcome message and then click create room
+    await waitFor(() => {
+      expect(screen.getByText('John Doe')).toBeInTheDocument();
+      expect(screen.getByText('Create New TODO List')).toBeInTheDocument();
+    });
+
+    const createButton = screen.getByText('Create New TODO List');
     await userEvent.click(createButton);
 
     await waitFor(() => {
-      expect(screen.getByText('Room Key: ABC123')).toBeInTheDocument();
+      expect(screen.getByText('Room Key:')).toBeInTheDocument();
+      expect(screen.getByText('ABC123')).toBeInTheDocument();
     });
 
+    expect(mockApiService.createUser).toHaveBeenCalledWith('John Doe');
     expect(mockApiService.createRoom).toHaveBeenCalledWith('user-123');
     expect(mockSocketService.connect).toHaveBeenCalled();
     expect(mockSocketService.joinRoom).toHaveBeenCalledWith('ABC123');
@@ -89,22 +102,33 @@ describe('App', () => {
 
     render(<App />);
     
+    // First submit name
     const nameInput = screen.getByPlaceholderText('Enter your name');
+    const submitButton = screen.getByText('Submit');
     await userEvent.type(nameInput, 'John Doe');
+    await userEvent.click(submitButton);
+
+    // Wait for welcome message and then click join
+    await waitFor(() => {
+      expect(screen.getByText('John Doe')).toBeInTheDocument();
+      expect(screen.getByText('Join Existing List')).toBeInTheDocument();
+    });
 
     const joinButton = screen.getByText('Join Existing List');
     await userEvent.click(joinButton);
 
-    const roomKeyInput = screen.getByPlaceholderText('Enter room key');
+    const roomKeyInput = screen.getByPlaceholderText('Enter room key (e.g., ABCD123)');
     await userEvent.type(roomKeyInput, 'def456');
 
-    const confirmJoinButton = screen.getByText('Join');
+    const confirmJoinButton = screen.getByText('Join Room');
     await userEvent.click(confirmJoinButton);
 
     await waitFor(() => {
-      expect(screen.getByText('Room Key: DEF456')).toBeInTheDocument();
+      expect(screen.getByText('Room Key:')).toBeInTheDocument();
+      expect(screen.getByText('DEF456')).toBeInTheDocument();
     });
 
+    expect(mockApiService.createUser).toHaveBeenCalledWith('John Doe');
     expect(mockApiService.joinRoom).toHaveBeenCalledWith('DEF456', 'user-123');
   });
 });
@@ -120,14 +144,25 @@ describe('TodoScreen functionality', () => {
 
     render(<App />);
     
+    // First submit name
     const nameInput = screen.getByPlaceholderText('Enter your name');
-    const createButton = screen.getByText('Create New TODO List');
+    const submitButton = screen.getByText('Submit');
 
     await userEvent.type(nameInput, 'John Doe');
+    await userEvent.click(submitButton);
+
+    // Wait for welcome message and then click create room
+    await waitFor(() => {
+      expect(screen.getByText('John Doe')).toBeInTheDocument();
+      expect(screen.getByText('Create New TODO List')).toBeInTheDocument();
+    });
+
+    const createButton = screen.getByText('Create New TODO List');
     await userEvent.click(createButton);
 
     await waitFor(() => {
-      expect(screen.getByText('Room Key: ABC123')).toBeInTheDocument();
+      expect(screen.getByText('Room Key:')).toBeInTheDocument();
+      expect(screen.getByText('ABC123')).toBeInTheDocument();
     });
   });
 
@@ -142,24 +177,31 @@ describe('TodoScreen functionality', () => {
 
     mockApiService.createTodo.mockResolvedValue(mockTodo);
 
-    const todoInput = screen.getByPlaceholderText('Add a new todo...');
-    const addButton = screen.getByText('Add');
+    // Click Add Todo button to open popup
+    const addTodoButton = screen.getByText('Add Todo');
+    await userEvent.click(addTodoButton);
 
+    // Find textarea in popup and add todo
+    const todoInput = screen.getByPlaceholderText('Enter your todo task...');
     await userEvent.type(todoInput, 'Test Todo');
-    await userEvent.click(addButton);
+    
+    // Get the submit button inside the popup (not the header button)
+    const allAddButtons = screen.getAllByText('Add Todo');
+    const submitButton = allAddButtons.find(button => button.className.includes('submit-btn'));
+    await userEvent.click(submitButton!);
 
     expect(mockApiService.createTodo).toHaveBeenCalledWith('ABC123', 'Test Todo', 'user-123');
   });
 
   it('copies room key to clipboard', async () => {
-    const copyButton = screen.getByText('Copy Key');
+    const copyButton = screen.getByTitle('Copy');
     await userEvent.click(copyButton);
 
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('ABC123');
   });
 
   it('leaves room and returns to welcome screen', async () => {
-    const leaveButton = screen.getByText('Leave Room');
+    const leaveButton = screen.getByText('Leave');
     await userEvent.click(leaveButton);
 
     await waitFor(() => {
